@@ -4,7 +4,7 @@
   --interactive-bg-hover: color-mix(in hsl, var(--bg), 20% var(--fg));
   --interactive-fg-hover: var(--fg);
 
-  color-scheme: dark;
+  color-scheme: light dark;
   font-size: calc(18em / 16);
   font-family: var(--text);
   background: var(--bg);
@@ -33,8 +33,8 @@ ul[role=list] {
 }
 
 a {
-  color: var(--link);
-  text-decoration: 1px solid underline color-mix(in hsl, var(--link), 22% var(--bg));
+  color: var(--link-color);
+  text-decoration: 1px solid underline color-mix(in hsl, var(--link-color), 22% var(--bg));
 
   &:hover, &:focus-visible {
     background: var(--interactive-bg-hover);
@@ -69,12 +69,14 @@ a {
   }
   &.-two {
     grid-area: cover2;
+    text-align: end;
     img {
       object-position: left;
     }
   }
   img {
     width: 100%;
+    max-width: 30em;
     min-height: 100vh;
     padding-block: 10vh;
     object-fit: cover;
@@ -84,7 +86,7 @@ a {
 
     filter:
       drop-shadow(0 0 1px var(--fg))
-      drop-shadow(0 .1em .2em black)
+      drop-shadow(0 .1em .4em #444)
       ;
   }
 }
@@ -121,8 +123,8 @@ a {
   grid-area: title;
   font-family: var(--display);
   font-weight: normal;
-  font-size: clamp(2em, 10vw, 12em);
-  margin-block: 1rlh 0;
+  font-size: clamp(2em, 10vw, 8em);
+  margin-block: 3rlh 0;
   text-transform: uppercase;
   text-align: center;
   text-shadow: 0 calc(1em/14) #bbf7ff;

@@ -29,7 +29,7 @@
 
 #let chapter-heading(it) = context if target() == "html" [
   #pagebreak()
-  #html.elem("h" + str(it.level + 1), [
+  #html.elem("h" + str(it.level), [
     #if it.numbering != none [#it.supplement #counter(heading).display(it.numbering)]
     #it.body
   ])
@@ -65,29 +65,34 @@
 #let chapter(
   title: "",
   numbering: (..bits) => numbering("1.1.", ..bits.pos().slice(1)),
-  level: 2,
   it,
 ) = {
   import "code-callouts.typ": code-with-callouts
   show raw.where(block: true): code-with-callouts
   [#metadata(title)<title-metadata>]
-  if "single_chapter" in sys.inputs {
-    it
-  } else {
-    [#heading(
-      level: level,
+  {
+    show heading: chapter-heading
+    heading(
+      depth: 1,
       numbering: numbering,
       title,
-    )<chapter-title>]
-    set heading(offset: 2)
+    )
+  }
+  context {  
+    set heading(offset: heading.offset + 1)
     it
   }
 }
 
 #let asciiart(..args, source) = figure({
-  set text(size: .8em)
-  set par(leading: .5em)
-  block(breakable: false, align(start, raw(source, block: true)))
+  let result = raw(source, block: true)
+  context if target() == "html" {
+    html.div(class: "asciiart", result)
+  } else {
+    set text(size: .8em)
+    set par(leading: .5em)
+    block(breakable: false, align(start, result))
+  }
 }, kind: image, ..args)
 
 #let blockquote = quote.with(block: true)

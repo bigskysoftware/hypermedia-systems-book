@@ -32,10 +32,19 @@
       counter(heading).update((h1, ..) => (h1, chapter-no))
     }
     chapter-counter.step()
+    context {  
+      set heading(offset: heading.offset + 1)
+      include source
+    }
+
+  } else if div-type in ("Foreword",) {
     include source
 
-  } else if div-type in ("Foreword", "Introduction") {
-    include source
+  } else if div-type in ("Introduction",) {
+    context {  
+      set heading(offset: heading.offset + 1)
+      include source
+    }
 
   } else if div-type in ("TableOfContents",) {
     context if target() == "paged" {

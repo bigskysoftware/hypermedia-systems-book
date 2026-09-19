@@ -1,5 +1,5 @@
 
-typst_flags := "--features html --font-path fonts"
+typst_flags := "--features html --features bundle --font-path fonts"
 out_dir := "out"
 
 build: build-pdf build-epub build-kindle
@@ -28,20 +28,20 @@ build-epub: _out_dir
 build-kindle: build-epub
   ebook-convert {{ out_dir }}/HypermediaSystems.epub {{ out_dir }}/HypermediaSystems.azw3
 
-typst-fonts:
-  typst fonts {{ typst_flags }}
-
-build-html:
-  rm -rf out/www
-  www/build_web.ts
-  cp www/{style.css,cover.css,color-customizer.js} out/www
-  cp -r images out/www/images
+build-html: _out_dir
+  rm -rf {{ out_dir }}/www
   cp -r fonts out/www/fonts
-  test -z ${DEV+x} && npx subfont -ir out/www --no-fallbacks || true
+  typst compile {{ typst_flags }} --format bundle --input ebook=1 HypermediaSystems-Web.typ {{ out_dir }}/www/
+
+watch-html:
+  rm -rf {{ out_dir }}/www
+  mkdir -p {{ out_dir }}/www
+  cp -r fonts {{ out_dir }}/www/fonts
+  typst watch {{ typst_flags }} --format bundle --input ebook=1 HypermediaSystems-Web.typ out/www/
 
 _out_dir:
   mkdir -p {{ out_dir }}
-  
+
 serve:
   #!/bin/sh
   trap 'kill $py; kill $just' SIGINT
